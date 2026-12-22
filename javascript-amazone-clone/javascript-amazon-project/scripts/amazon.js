@@ -54,7 +54,7 @@ products.forEach((product)=>{
 });
  document.querySelector('.js-product-grid')
   .innerHTML = productsHTMl ;
-
+let timeoutId ;
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button)=>{
     button.addEventListener('click',()=>{
@@ -62,12 +62,12 @@ document.querySelectorAll('.js-add-to-cart')
       const {productId} = button.dataset; //with destructing shortcut
       document.querySelector(`.js-added-to-cart-${productId}`)
         .classList.add('added-to-cart-message');
-        setintervalId = setTimeout ;
-        clearTimeout(setintervalId);
-        setintervalId(()=>{
-           document.querySelector(`.js-added-to-cart-${productId}`)
-        .classList.remove('added-to-cart-message');
-        },2000);
+       
+          clearTimeout(timeoutId);
+         timeoutId = setTimeout(()=>{
+            document.querySelector(`.js-added-to-cart-${productId}`)
+          .classList.remove('added-to-cart-message');
+          },2000);
       let matchingItem;
       const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
